@@ -162,16 +162,34 @@ def hasil_halaman():
         else:
             utama = hasil[0]
             info = PENYAKIT[utama["kode"]]
+            penuh = utama["rule_terpenuhi_penuh"]
+            kel = utama["kelengkapan"] * 100
+            if penuh:
+                kepala = "Hasil diagnosa"
+                angka = f"{utama['cf'] * 100:.2f}%"
+                badge = f'<span class="badge">{tingkat(utama["cf"])}</span>'
+                catatan = ""
+            else:
+                kepala = "Dugaan awal (gejala belum lengkap)"
+                angka = f"{kel:.0f}%"
+                badge = ""
+                catatan = (f'<div class="small" style="text-transform:none;letter-spacing:0;margin-top:8px">'
+                           f'gejala rule terpenuhi ({utama["gejala_cocok"]} dari {utama["gejala_total"]}) '
+                           f'· CF sementara {utama["cf"] * 100:.0f}%</div>')
             tampil(f"""<div class="result sp"><div class="result-text">
-            <div class="small">Hasil diagnosa</div>
+            <div class="small">{kepala}</div>
             <div class="name">{html.escape(utama['nama'])}</div>
-            <div class="pct">{utama['cf'] * 100:.2f}%<span class="badge">{tingkat(utama['cf'])}</span></div></div>
+            <div class="pct">{angka}{badge}</div>{catatan}</div>
             <img src="{img64('ibu_hamil.jpg')}"></div>""")
-            if utama["rule_terpenuhi_penuh"]:
+            if penuh:
                 st.success(f"Semua {utama['gejala_total']} gejala pada rule {utama['nama']} terpenuhi.")
             else:
-                st.warning(f"Baru {utama['gejala_cocok']} dari {utama['gejala_total']} gejala rule terpenuhi, "
-                           "jadi anggap ini sebagai dugaan awal.")
+                st.warning(f"Baru {utama['gejala_cocok']} dari {utama['gejala_total']} gejala rule yang terpenuhi "
+                           f"({kel:.0f}%). Gejala yang dipilih belum cukup untuk menyimpulkan penyakit. "
+                           "Angka CF hanya menunjukkan keyakinan dari gejala yang ada, bukan kepastian diagnosa.")
+            if "G30" in dipilih and "G06" not in dipilih:
+                st.info("KEK terutama ditentukan dari lingkar lengan atas (LiLA) < 23,5 cm. "
+                        "Berat badan saja belum cukup, sebaiknya ukur LiLA di puskesmas atau posyandu.")
             tampil(f"""<div class="card sp"><b class="h">Keterangan</b>{html.escape(info['keterangan'])}</div>
             <div class="card sp"><b class="h">Saran</b>{html.escape(info['solusi'])}<br>
             <small>Hasil ini bukan diagnosa dokter. Konsultasikan ke bidan, dokter, atau puskesmas terdekat.</small></div>""")
@@ -181,9 +199,11 @@ def hasil_halaman():
             baris = []
             for i, h in enumerate(hasil):
                 baris.append(f'<div class="bar-row"><div class="bar-label"><span>{html.escape(h["nama"])} '
-                             f'({h["gejala_cocok"]}/{h["gejala_total"]} gejala)</span><span>{h["cf"] * 100:.2f}%</span></div>'
-                             f'<div class="bar {"top" if i == 0 else ""}"><i style="width:{h["cf"] * 100:.1f}%"></i></div></div>')
-            tampil(f'<div class="card sp"><b class="h">Perbandingan semua penyakit</b>{"".join(baris)}</div>')
+                             f'({h["gejala_cocok"]}/{h["gejala_total"]} gejala)</span>'
+                             f'<span>Kelengkapan {h["kelengkapan"] * 100:.0f}% · CF {h["cf"] * 100:.0f}%</span></div>'
+                             f'<div class="bar {"top" if i == 0 else ""}"><i style="width:{h["kelengkapan"] * 100:.1f}%"></i></div></div>')
+            tampil(f'<div class="card sp"><b class="h">Perbandingan semua penyakit</b>{"".join(baris)}'
+                   '<small>Batang = kelengkapan gejala rule. CF = keyakinan dari gejala yang dipilih.</small></div>')
 
             with st.expander("Langkah perhitungan CF"):
                 for h in hasil:
@@ -199,7 +219,6 @@ def hasil_halaman():
     c1, c2 = st.columns(2)
     c1.button("⬅ Ubah jawaban", on_click=ke, args=(JUMLAH - 1,))
     c2.button("🔄 Mulai ulang", type="primary", on_click=ulang)
-
 
 # ---------- halaman ----------
 tab1, tab2, tab3 = st.tabs(["Konsultasi", "Basis Pengetahuan", "Tentang"])
