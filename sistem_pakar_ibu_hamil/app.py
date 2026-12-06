@@ -116,8 +116,7 @@ def beranda():
     <div class="feat"><div class="ico" style="background:#2F7BE8">📊</div><div><b>Certainty Factor</b><span>Hasil
     disertai persentase keyakinan, bukan sekadar ya atau tidak.</span></div></div>
     <div class="sec-title">DIGUNAKAN OLEH</div>
-    <div class="who"><div><b>IBU HAMIL</b>Memeriksa gejala yang dirasakan untuk mendapat gambaran awal sebelum
-    berkonsultasi.</div><div><b>TENAGA KESEHATAN</b>Membantu menelaah gejala sebagai pendukung keputusan awal.</div></div>
+    <div class="who"><div><b>IBU HAMIL</b>Memeriksa gejala yang dirasakan untuk mendapat gambaran awal sebelum berkonsultasi.</div><div><b>TENAGA KESEHATAN</b>Membantu menelaah gejala sebagai pendukung keputusan awal.</div></div>
     <div class="cta">MULAI KONSULTASI SEKARANG!</div></div>""")
     st.button("Mulai Konsultasi ➜", type="primary", on_click=ke, args=(0,), key="mulai2")
     tampil('<div class="note sp">Hasil bukan diagnosa dokter. Selalu konsultasikan ke bidan, dokter, atau puskesmas.</div>')
