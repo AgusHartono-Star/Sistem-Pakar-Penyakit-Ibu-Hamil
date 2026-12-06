@@ -63,5 +63,11 @@ button[data-baseweb="tab"] p{font-weight:700}
 .bar>i{display:block;height:100%;border-radius:99px;background:#2F7BE8}
 .bar.top>i{background:#F29A2E}
 .note{text-align:center;font-size:12px;color:#3d62ad;margin-top:10px}
+.card code{background:#e8f1fd;color:#1E4DB7;padding:2px 7px;border-radius:6px;font-size:13px}
+button[data-baseweb="tab"] p{color:#12306B}
+button[data-baseweb="tab"][aria-selected="true"] p{color:#1E4DB7}
+[data-baseweb="tab-highlight"]{background:#F29A2E}
+[data-baseweb="tab-border"]{background:#9cc3f0}
+.stApp h1,.stApp h2,.stApp h3{color:#12306B}
 </style>
 """
