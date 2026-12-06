@@ -47,7 +47,6 @@ footer,#MainMenu{visibility:hidden}
 [data-testid="stBaseButton-primary"]{background:#F29A2E;border:none;color:#fff;font-weight:700;border-radius:12px;padding:.55rem 1.4rem;box-shadow:0 4px 0 #c97a14}
 [data-testid="stBaseButton-primary"]:hover{background:#f5a944;color:#fff}
 [data-testid="stBaseButton-secondary"]{background:#fff;border:2px solid #1E4DB7;color:#1E4DB7;font-weight:600;border-radius:12px}
-button[data-baseweb="tab"] p{font-weight:700}
 .result{background:linear-gradient(135deg,#1E4DB7,#2F7BE8);color:#fff;border-radius:24px;padding:24px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 26px rgba(30,77,183,.28)}
 .result-text{flex:1 1 300px}
 .result .small{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#cfe3ff;font-weight:600}
@@ -64,10 +63,15 @@ button[data-baseweb="tab"] p{font-weight:700}
 .bar.top>i{background:#F29A2E}
 .note{text-align:center;font-size:12px;color:#3d62ad;margin-top:10px}
 .card code{background:#e8f1fd;color:#1E4DB7;padding:2px 7px;border-radius:6px;font-size:13px}
-button[data-baseweb="tab"] p{color:#12306B}
-button[data-baseweb="tab"][aria-selected="true"] p{color:#1E4DB7}
-[data-baseweb="tab-highlight"]{background:#F29A2E}
-[data-baseweb="tab-border"]{background:#9cc3f0}
 .stApp h1,.stApp h2,.stApp h3{color:#12306B}
+button[data-baseweb="tab"]{background:rgba(255,255,255,.78)!important;border-radius:12px 12px 0 0;padding:8px 18px;margin-right:6px;opacity:1}
+button[data-baseweb="tab"][aria-selected="true"]{background:#fff!important}
+button[data-baseweb="tab"] p{font-weight:700}
+button[data-baseweb="tab"][aria-selected="false"] p{color:#12306B!important}
+button[data-baseweb="tab"][aria-selected="true"] p{color:#1E4DB7!important}
+[data-baseweb="tab-highlight"]{background-color:#1E4DB7!important;height:3px}
+[data-baseweb="tab-border"]{background-color:#9cc3f0!important}
+[data-baseweb="slider"] [role="slider"]{background-color:#1E4DB7!important;border-color:#1E4DB7!important}
+[data-testid="stSliderThumbValue"]{color:#1E4DB7!important;font-weight:700}
 </style>
 """
