@@ -220,6 +220,7 @@ def hasil_halaman():
     c1.button("⬅ Ubah jawaban", on_click=ke, args=(JUMLAH - 1,))
     c2.button("🔄 Mulai ulang", type="primary", on_click=ulang)
 
+
 # ---------- halaman ----------
 tab1, tab2, tab3 = st.tabs(["Konsultasi", "Basis Pengetahuan", "Tentang"])
 
