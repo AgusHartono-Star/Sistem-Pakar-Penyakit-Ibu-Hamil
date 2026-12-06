@@ -39,10 +39,18 @@ PENYAKIT = {
     "P1": {"nama": "Anemia",
            "keterangan": "Kondisi kekurangan sel darah merah atau hemoglobin selama kehamilan.",
            "solusi": "Pemberian suplemen zat besi, pola makan bergizi, dan pemantauan kadar Hb rutin."},
-    "P2": {"G01": 0.4, "G06": 1.0, "G14": 0.4, "G25": 0.6, "G26": 0.4, "G30": 0.6},
-    "P3": {"G03": 0.8, "G04": 0.6, "G10": 0.6, "G18": 0.8, "G22": 0.6, "G27": 0.6},
-    "P4": {"G07": 0.6, "G09": 0.6, "G15": 0.4, "G12": 0.4, "G21": 0.4, "G22": 0.4, "G23": 0.8, "G24": 1.0},
-    "P5": {"G01": 0.4, "G05": 0.8, "G12": 0.6, "G16": 0.6, "G17": 0.4, "G28": 0.6, "G29": 0.8},
+    "P2": {"nama": "Kekurangan Energi Kronis (KEK)",
+           "keterangan": "Kekurangan asupan energi dan protein dalam waktu lama pada ibu hamil.",
+           "solusi": "Perbaikan asupan gizi, pemberian makanan tambahan, dan pemantauan LiLA serta berat badan."},
+    "P3": {"nama": "Preeklampsia",
+           "keterangan": "Gangguan kehamilan ditandai tekanan darah tinggi dan tanda kerusakan organ.",
+           "solusi": "Segera periksa ke dokter/bidan atau fasilitas kesehatan. Perlu pemantauan tekanan darah ketat."},
+    "P4": {"nama": "Diabetes Gestasional",
+           "keterangan": "Peningkatan kadar gula darah yang muncul selama kehamilan.",
+           "solusi": "Pengaturan pola makan, aktivitas fisik, dan pemantauan gula darah oleh tenaga kesehatan."},
+    "P5": {"nama": "Infeksi Saluran Kemih (ISK)",
+           "keterangan": "Infeksi pada saluran kemih yang sering terjadi pada kehamilan.",
+           "solusi": "Perbanyak minum air putih dan periksa ke tenaga kesehatan untuk pemeriksaan urin/antibiotik aman."},
 }
 
 # Tabel 4 (rule Forward Chaining): IF semua gejala AND THEN penyakit
@@ -60,10 +68,10 @@ RULES = {
 CF_PAKAR = {
     "P1": {"G01": 0.8, "G02": 0.8, "G04": 0.8, "G08": 1.0, "G11": 0.6, "G13": 0.6, "G19": 0.8, "G20": 0.8},
     # ---- ASUMSI ----
-    "P2": {"G01": 0.6, "G06": 1.0, "G14": 0.6, "G25": 0.8, "G26": 0.6, "G30": 1.0},
-    "P3": {"G03": 0.8, "G04": 0.6, "G10": 0.6, "G18": 1.0, "G22": 0.8, "G27": 0.8},
-    "P4": {"G07": 0.8, "G09": 0.8, "G15": 0.6, "G12": 0.6, "G21": 0.6, "G22": 0.6, "G23": 1.0, "G24": 1.0},
-    "P5": {"G01": 0.4, "G05": 1.0, "G12": 0.8, "G16": 0.8, "G17": 0.6, "G28": 0.6, "G29": 1.0},
+    "P2": {"G01": 0.4, "G06": 1.0, "G14": 0.4, "G25": 0.6, "G26": 0.4, "G30": 0.6},
+    "P3": {"G03": 0.8, "G04": 0.6, "G10": 0.6, "G18": 0.8, "G22": 0.6, "G27": 0.6},
+    "P4": {"G07": 0.6, "G09": 0.6, "G15": 0.4, "G12": 0.4, "G21": 0.4, "G22": 0.4, "G23": 0.8, "G24": 1.0},
+    "P5": {"G01": 0.4, "G05": 0.8, "G12": 0.6, "G16": 0.6, "G17": 0.4, "G28": 0.6, "G29": 0.8},
 }
 CF_ASUMSI = {"P2", "P3", "P4", "P5"}
 
