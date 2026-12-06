@@ -231,13 +231,16 @@ with tab2:
     st.dataframe(pd.DataFrame(baris), hide_index=True, width="stretch")
 
 with tab3:
-    st.markdown("""
-**Alur sistem:** jawaban pengguna (fakta) → Forward Chaining mencocokkan dengan rule IF-THEN →
-Certainty Factor: `CF gejala = CF pakar × CF user`, lalu digabung dengan `CF combine = CF1 + CF2 × (1 − CF1)`.
-
-Posisi slider sama dengan tingkat keyakinan di jurnal (Tabel 1): Tidak yakin 0,2 · Kurang yakin 0,4 ·
-Cukup yakin 0,6 · Yakin 0,8 · Sangat yakin 1.
-
-Sumber: Yasmin dkk. (2025), Bulletin of Computer Science Research 5(5). Nilai CF pakar untuk KEK, Preeklampsia,
-Diabetes Gestasional, dan ISK adalah asumsi dan bisa diganti di `knowledge_base.py`.
-""")
+    tampil(
+        '<div class="card sp"><b class="h">Alur sistem</b>'
+        'Jawaban pengguna (fakta) → Forward Chaining mencocokkan dengan rule IF-THEN → Certainty Factor: '
+        '<code>CF gejala = CF pakar × CF user</code>, lalu digabung dengan '
+        '<code>CF combine = CF1 + CF2 × (1 − CF1)</code>.</div>'
+        '<div class="card sp"><b class="h">Tingkat keyakinan</b>'
+        'Posisi slider sama dengan Tabel 1 jurnal: Tidak yakin 0,2 · Kurang yakin 0,4 · '
+        'Cukup yakin 0,6 · Yakin 0,8 · Sangat yakin 1.</div>'
+        '<div class="card sp"><b class="h">Sumber</b>'
+        'Yasmin dkk. (2025), Bulletin of Computer Science Research 5(5). Nilai CF pakar untuk KEK, '
+        'Preeklampsia, Diabetes Gestasional, dan ISK adalah asumsi dan bisa diganti di '
+        '<code>knowledge_base.py</code>.</div>'
+    )
