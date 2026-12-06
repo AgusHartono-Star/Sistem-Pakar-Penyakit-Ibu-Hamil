@@ -9,7 +9,7 @@ def cf_combine(cf_old, cf_new):
 
 def diagnose(fakta):
     """fakta: dict {kode_gejala: CF_user}. Gejala dengan CF 0 diabaikan.
-    Mengembalikan list hasil per penyakit, urut dari CF tertinggi."""
+    Mengembalikan list hasil per penyakit, urut: rule penuh, kelengkapan gejala, lalu CF."""
     fakta = {g: v for g, v in fakta.items() if v and v > 0}
     hasil = []
     for p, syarat in RULES.items():
@@ -30,10 +30,11 @@ def diagnose(fakta):
             "rule_terpenuhi_penuh": len(cocok) == len(syarat),
             "gejala_cocok": len(cocok),
             "gejala_total": len(syarat),
+            "kelengkapan": len(cocok) / len(syarat),
             "cf": cf,
             "langkah": langkah,
         })
-    hasil.sort(key=lambda h: (h["rule_terpenuhi_penuh"], h["cf"]), reverse=True)
+    hasil.sort(key=lambda h: (h["rule_terpenuhi_penuh"], h["kelengkapan"], h["cf"]), reverse=True)
     return hasil
 
 
