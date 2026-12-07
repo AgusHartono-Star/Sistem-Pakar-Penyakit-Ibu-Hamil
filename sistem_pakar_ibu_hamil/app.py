@@ -101,16 +101,23 @@ def beranda():
     c2.button("Coba contoh kasus Anemia", on_click=contoh_anemia)
 
     tampil(f"""<div class="sp"><div class="label">Apa Itu?</div>
-    <div class="intro-flex"><div class="para">Aplikasi ini adalah sistem pakar yang membantu mengenali penyakit yang umum terjadi pada ibu hamil berdasarkan gejala yang dirasakan. Sistem meniru cara berpikir seorang pakar: gejala dicocokkan dengan aturan (Forward Chaining), lalu tingkat keyakinan hasilnya dihitung dengan Certainty Factor.</div><img class="pic" src="{img64('ibu_hamil.jpg')}"></div></div>""")
+    <div class="intro-flex"><div class="para">Aplikasi ini adalah sistem pakar yang membantu mengenali penyakit
+    yang umum terjadi pada ibu hamil berdasarkan gejala yang dirasakan. Sistem meniru cara berpikir seorang pakar:
+    gejala dicocokkan dengan aturan (Forward Chaining), lalu tingkat keyakinan hasilnya dihitung dengan
+    Certainty Factor.</div><img class="pic" src="{img64('ibu_hamil.jpg')}"></div></div>""")
 
     tampil("""<div class="sp"><div class="sec-title">KEUNGGULAN</div>
-    <div class="feat"><div class="ico" style="background:#4B2FA5">📋</div><div><b>30 Gejala</b><span>Pertanyaan sederhana tentang keluhan dan hasil pemeriksaan yang Anda alami.</span></div></div>
+    <div class="feat"><div class="ico" style="background:#4B2FA5">📋</div><div><b>30 Gejala</b><span>Pertanyaan sederhana
+    tentang keluhan dan hasil pemeriksaan yang Anda alami.</span></div></div>
     <div class="feat"><div class="ico" style="background:#F29A2E">🩺</div><div><b>5 Penyakit</b><span>Anemia, Kekurangan Energi
     Kronis (KEK), Preeklampsia, Diabetes Gestasional, dan Infeksi Saluran Kemih (ISK).</span></div></div>
-    <div class="feat"><div class="ico" style="background:#D9455B">🧠</div><div><b>Forward Chaining</b><span>Penalaran dari gejala menuju kesimpulan memakai aturan IF–THEN.</span></div></div>
-    <div class="feat"><div class="ico" style="background:#2F7BE8">📊</div><div><b>Certainty Factor</b><span>Hasil disertai persentase keyakinan, bukan sekadar ya atau tidak.</span></div></div>
+    <div class="feat"><div class="ico" style="background:#D9455B">🧠</div><div><b>Forward Chaining</b><span>Penalaran dari
+    gejala menuju kesimpulan memakai aturan IF–THEN.</span></div></div>
+    <div class="feat"><div class="ico" style="background:#2F7BE8">📊</div><div><b>Certainty Factor</b><span>Hasil
+    disertai persentase keyakinan, bukan sekadar ya atau tidak.</span></div></div>
     <div class="sec-title">DIGUNAKAN OLEH</div>
-    <div class="who"><div><b>IBU HAMIL</b>Memeriksa gejala yang dirasakan untuk mendapat gambaran awal sebelum berkonsultasi.</div><div><b>TENAGA KESEHATAN</b>Membantu menelaah gejala sebagai pendukung keputusan awal.</div></div>
+    <div class="who"><div><b>IBU HAMIL</b>Memeriksa gejala yang dirasakan untuk mendapat gambaran awal sebelum
+    berkonsultasi.</div><div><b>TENAGA KESEHATAN</b>Membantu menelaah gejala sebagai pendukung keputusan awal.</div></div>
     <div class="cta">MULAI KONSULTASI SEKARANG!</div></div>""")
     st.button("Mulai Konsultasi ➜", type="primary", on_click=ke, args=(0,), key="mulai2")
     tampil('<div class="note sp">Hasil bukan diagnosa dokter. Selalu konsultasikan ke bidan, dokter, atau puskesmas.</div>')
@@ -193,7 +200,7 @@ def hasil_halaman():
             for i, h in enumerate(hasil):
                 baris.append(f'<div class="bar-row"><div class="bar-label"><span>{html.escape(h["nama"])} '
                              f'({h["gejala_cocok"]}/{h["gejala_total"]} gejala)</span>'
-                             f'<span>Kelengkapan {h["kelengkapan"] * 100:.0f}% · CF {h["cf"] * 100:.0f}%</span></div>'
+                             f'<span>Kelengkapan {h["kelengkapan"] * 100:.0f}% · CF {h["cf"] * 100:.1f}%</span></div>'
                              f'<div class="bar {"top" if i == 0 else ""}"><i style="width:{h["kelengkapan"] * 100:.1f}%"></i></div></div>')
             tampil(f'<div class="card sp"><b class="h">Perbandingan semua penyakit</b>{"".join(baris)}'
                    '<small>Batang = kelengkapan gejala rule. CF = keyakinan dari gejala yang dipilih.</small></div>')
