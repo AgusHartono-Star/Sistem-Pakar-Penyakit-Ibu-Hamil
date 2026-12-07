@@ -92,8 +92,7 @@ def beranda():
     tampil(f"""<div class="hero sp"><div class="hero-text">
     <span class="chip">Sistem Pakar</span><span class="chip">Forward Chaining</span><span class="chip">Certainty Factor</span>
     <div class="hero-title">CEK KESEHATAN<br>IBU HAMIL</div>
-    <div class="hero-sub">Jawab pertanyaan seputar gejala yang Anda rasakan, lalu dapatkan gambaran awal penyakit
-    yang mungkin dialami beserta tingkat keyakinannya.</div></div>
+    <div class="hero-sub">Jawab pertanyaan seputar gejala yang Anda rasakan, lalu dapatkan gambaran awal penyakit yang mungkin dialami beserta tingkat keyakinannya.</div></div>
     <img src="{img64('dokter.png')}"></div>""")
 
     c1, c2 = st.columns(2)
@@ -101,10 +100,7 @@ def beranda():
     c2.button("Coba contoh kasus Anemia", on_click=contoh_anemia)
 
     tampil(f"""<div class="sp"><div class="label">Apa Itu?</div>
-    <div class="intro-flex"><div class="para">Aplikasi ini adalah sistem pakar yang membantu mengenali penyakit
-    yang umum terjadi pada ibu hamil berdasarkan gejala yang dirasakan. Sistem meniru cara berpikir seorang pakar:
-    gejala dicocokkan dengan aturan (Forward Chaining), lalu tingkat keyakinan hasilnya dihitung dengan
-    Certainty Factor.</div><img class="pic" src="{img64('ibu_hamil.jpg')}"></div></div>""")
+    <div class="intro-flex"><div class="para">Aplikasi ini adalah sistem pakar yang membantu mengenali penyakit yang umum terjadi pada ibu hamil berdasarkan gejala yang dirasakan. Sistem meniru cara berpikir seorang pakar: gejala dicocokkan dengan aturan (Forward Chaining), lalu tingkat keyakinan hasilnya dihitung dengan Certainty Factor.</div><img class="pic" src="{img64('ibu_hamil.jpg')}"></div></div>""")
 
     tampil("""<div class="sp"><div class="sec-title">KEUNGGULAN</div>
     <div class="feat"><div class="ico" style="background:#4B2FA5">📋</div><div><b>30 Gejala</b><span>Pertanyaan sederhana
